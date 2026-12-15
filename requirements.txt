@@ -1,0 +1,10 @@
+pandas==2.2.3
+numpy==2.1.3
+scikit-learn==1.6.1
+matplotlib==3.9.2
+ipykernel==6.29.5
+
+# PyTorch, version processeur seul (plus légère) :
+#   pip install torch==2.8.0 --index-url https://download.pytorch.org/whl/cpu
+# La bibliothèque de l'architecture retenue (tâche 2) s'ajoute ici, avec sa version.
+# Le modèle de fondation (tâche 10) s'installe de préférence dans son propre environnement.
