@@ -13,7 +13,7 @@ Binôme : … — Date de la veille : 2026-12-15
 - Événements rares : 4 salons et 4 congrès dans l'entraînement.
 - Contraintes : processeur seul, entraînement rapide, prévision à 14 jours (multi-horizon), variables du calendrier utilisables.
 
-Conséquence : il faut un petit modèle capable d'utiliser des variables futures connues, qui ne surapprend pas sur 1461 points.
+Conséquence : il faut un petit modèle capable d'utiliser des variables futures connues, qui ne surapprend pas sur 1461 jours.
 
 ## Architectures recensées
 
@@ -49,16 +49,19 @@ Modèles de fondation (hors entraînement, pour la comparaison en zero shot) :
 4. **Les classements ont des limites.** GIFT-Eval est un classement sur de nombreux jeux publics ; les auteurs de Chronos-2 signalent un recouvrement partiel entre leur corpus d'entraînement et la partie entraînement de certains jeux. Nos séries sont fictives : elles ne peuvent pas figurer dans un corpus de pré-entraînement, ce qui rend la comparaison propre. Mais un classement moyen ne dit rien de nos événements rares.
 5. **Ce que cela change pour nos choix :**
    - Garder au moins un modèle qui utilise le calendrier (c'est là que le gain est attendu : salons, vacances).
-   - Préférer des modèles petits : 1461 points ne justifient pas un gros Transformer (DLinear montre qu'un modèle linéaire peut suffire).
+   - Préférer des modèles petits : 1461 jours ne justifient pas un gros Transformer (DLinear montre qu'un modèle linéaire peut suffire).
    - Prévoir Chronos-2 comme modèle de fondation (Apache 2.0, variables futures, processeur).
 
 ## Architectures retenues
 
-Proposition, à confirmer ensemble avant l'entraînement.
+Une série = 1461 jours par hôtel : c'est peu pour un réseau de neurones (risque de surapprentissage). On vise donc des modèles petits.
+
+Proposition, à confirmer avec le binôme (chacun prend une architecture différente).
 
 | Membre du binôme | Architecture | Pourquoi, au regard de nos séries et de nos contraintes |
 |---|---|---|
-| … | N-HiTS | Réseau MLP qui prédit les 14 jours d'un coup (pas d'accumulation d'erreur). Petit : coût processeur faible, adapté à 1461 points. Accepte les variables du calendrier connues à l'avance. Multi-échelle : adapté à la saison hebdomadaire + annuelle. Risque : surapprentissage, à contrôler par validation croisée. |
-| … | LightGBM (prévision directe) | Famille différente (arbres) : la comparaison apporte plus. Utilise nativement les variables de calendrier et leurs interactions (salon × hôtel). Entraînement en secondes sur processeur, donc réglage large possible. Référence solide sur les compétitions de prévision de ventes (M5). Risque : ne produit pas de structure temporelle seul, tout dépend des variables construites (retards, moyennes glissantes). |
+| Frédéric | N-HiTS (proposé) | Réseau MLP qui prédit les 14 jours d'un coup. Petit, rapide sur processeur. Prend le calendrier en entrée. Multi-échelle : semaine et année. Réseau, donc variable d'une graine à l'autre : à mesurer (brief). Risque : surapprentissage. |
+| Nelson | LightGBM | Arbres : famille différente, donc comparaison plus riche. Utilise nativement le calendrier. Entraînement en secondes. Solide aux concours de prévision de ventes (M5). Risque : tout dépend des variables construites (retards, moyennes). |
+| Wassim | TiDE (alternative) | Réseau MLP encodeur-décodeur avec variables explicatives intégrées. Plus simple que N-HiTS, très léger. Risque : moins connu, donc peu de références pour des séries comme les nôtres. |
 
-Alternative si l'un préfère un réseau de neurones à attention : TFT (variables futures natives, mais plus lourd et plus exposé au surapprentissage sur si peu de données).
+Écarté : TFT (trop lourd pour 1461 jours).
