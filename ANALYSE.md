@@ -16,10 +16,13 @@ Pas sur nos données : Chronos-2, sans aucun entraînement, fait aussi bien que 
 | Meilleure référence naïve (moyenne des 4 dernières semaines) | 27,84 | 18,69 |
 | N-HiTS, série seule | 24,07 | 15,71 |
 | N-HiTS, avec calendrier | 24,19 | 14,73 |
+| LightGBM (Nelson, résultats provisoires), série seule | 24,51 | 15,88 |
+| LightGBM, avec calendrier | 23,88 | 14,94 |
 | Chronos-2 zero shot, série seule | 23,42 | 14,88 |
 | Chronos-2 zero shot, avec calendrier | 23,47 | 14,49 |
 
 - **Tous les modèles battent les références naïves**, de 20 à 28 % par rapport au « même jour l'an dernier ».
+- **LightGBM contre N-HiTS :** même niveau (écarts de 0,17 à 0,44 client par jour, dans les deux sens, du même ordre que la variabilité entre entraînements). LightGBM profite mieux du calendrier au Centre (gain de 0,63 contre −0,11) mais sous-estime plus (−5 contre −1 à −2 clients par jour).
 - **Chronos-2 contre N-HiTS :** 3 à 5 % d'avance sans calendrier. L'écart est faible : avec le calendrier, il n'est plus net (Centre 0,71 client par jour, intervalle de confiance de −0,01 à 1,47). Il est du même ordre que la variabilité d'un entraînement à l'autre de N-HiTS (0,1 à 0,5).
 - **Calendrier :** il aide N-HiTS à l'Océan (gain de 0,98, net), pas au Centre. Il apporte peu à Chronos-2.
 - **Jours de salon et de congrès (Centre) :** N-HiTS avec calendrier est le meilleur (53,8), puis la référence naïve (61,1), puis Chronos-2 (74 à 77). Le modèle de fondation ne tire pas parti du calendrier sur ces jours rares.
@@ -40,7 +43,7 @@ Pas sur nos données : Chronos-2, sans aucun entraînement, fait aussi bien que 
 - **Événements rares :** seulement 16 prévisions-jours de salon ou de congrès au Centre (environ 8 jours distincts), et 4 salons et 4 congrès dans l'entraînement. Les conclusions sur ces jours sont indicatives.
 - **Séries fictives :** Chronos-2 ne peut pas les avoir vues en pré-entraînement, ce qui rend la comparaison propre, mais ne dit rien d'un cas réel.
 - **Réglage limité :** 13 combinaisons testées pour N-HiTS, aucun réglage pour Chronos-2 (historique complet, médiane).
-- **Non testé :** affiner Chronos-2 sur nos données, d'autres modèles de fondation, la comparaison avec LightGBM et TiDE (modèles de mon binôme, pas inclus ici).
+- **Non testé :** affiner Chronos-2 sur nos données, d'autres modèles de fondation, TiDE (modèle de mon binôme, pas inclus). Les résultats de LightGBM sont provisoires : seuls des totaux par hôtel sont disponibles, sans détail par jour d'événement ni variabilité.
 
 ## Conséquences pour le client
 

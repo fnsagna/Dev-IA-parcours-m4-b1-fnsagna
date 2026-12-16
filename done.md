@@ -70,6 +70,15 @@ Le pourcentage compare l'erreur du modèle à celle de la meilleure référence 
 
 ---
 
+### 9. Confronter N-HiTS et LightGBM
+- Comparaison avec les résultats provisoires de Nelson (totaux par hôtel : MAE, WAPE, RMSE, biais).
+- **Aucun gagnant net :** écarts de 0,17 à 0,44 client par jour, du même ordre que la variabilité entre entraînements.
+- **Calendrier :** il aide LightGBM au Centre (0,63), pas N-HiTS. À l'Océan, il aide les deux autant.
+- **Biais :** LightGBM sous-estime plus au Centre (−5 contre −1 à −2 clients par jour).
+- **Contrôle :** nos références naïves et celles de Nelson diffèrent de 0,10 client par jour au plus.
+
+---
+
 ## Partie 2 (suite) : le modèle de fondation
 
 ### 10. Choisir et installer Chronos-2
@@ -108,9 +117,9 @@ Résultats sur 2025-2026 (MAE en clients par jour) :
 ## Ce qui reste à faire
 
 **Dépend de Nelson et Wassim**
-- **Tâche 9 (en attente) :** confronter N-HiTS, LightGBM (Nelson) et TiDE (Wassim), une fois leurs résultats finalisés.
+- **Tâche 9 (faite avec les résultats provisoires de Nelson) :** N-HiTS contre LightGBM, aucun gagnant net. À refaire avec ses résultats définitifs, et à compléter avec TiDE (Wassim).
 - **Aligner les protocoles :** vérifier que tous les modèles utilisent les mêmes dates de départ et les mêmes métriques, ceux de `PROTOCOLE.md`.
-- **Compléter `ANALYSE.md` :** ajouter les résultats de LightGBM et de TiDE à la comparaison, et retirer la mention « non inclus » dans les limites.
+- **Mettre à jour `ANALYSE.md` :** remplacer les chiffres provisoires de LightGBM par les définitifs, et ajouter TiDE.
 
 **De mon côté**
 - **Relire les articles cités** dans `ANALYSE.md` et dans la veille. Les pages ont été lues en partie seulement, donc les chiffres sont à confirmer. La licence de Moirai 2.0 reste à vérifier.
