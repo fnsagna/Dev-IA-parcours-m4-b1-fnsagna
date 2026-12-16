@@ -8,3 +8,8 @@ ipykernel==6.29.5
 #   pip install torch==2.8.0 --index-url https://download.pytorch.org/whl/cpu
 # La bibliothèque de l'architecture retenue (tâche 2) s'ajoute ici, avec sa version.
 # Le modèle de fondation (tâche 10) s'installe de préférence dans son propre environnement.
+
+# Modèle de fondation Chronos-2 (tâche 10) : environnement séparé `parcours-fm` (Python 3.11)
+#   pip install chronos-forecasting==3.0.0 pandas numpy matplotlib
+#   (installé ici : torch 2.15.0 cpu, transformers 5.27.1, pandas 3.1.2, numpy 2.4.6)
+#   Prévisions : python scripts/prevoir_chronos2.py   (écrit dans results/)
